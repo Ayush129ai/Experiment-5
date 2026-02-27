@@ -1,8 +1,14 @@
 import { useAppContext } from '../context/useAppContext'
+import { useDispatch, useSelector } from 'react-redux'
+import { addItem } from '../redux/cartSlice'
+import { addFavorite } from '../redux/favoritesSlice'
 import { Link } from 'react-router-dom'
 
 function Home() {
-  const { state, toggleTheme, addToCart, addToFavorites } = useAppContext()
+  const { state, toggleTheme } = useAppContext()
+  const dispatch = useDispatch()
+  const cart = useSelector(state => state.cart)
+  const favorites = useSelector(state => state.favorites)
 
   const featuredProduct = {
     id: 99,
@@ -12,10 +18,18 @@ function Home() {
     description: 'Master React with hooks, context, and performance optimization'
   }
 
+  const handleAddToCart = () => {
+    dispatch(addItem(featuredProduct))
+  }
+
+  const handleAddToFavorites = () => {
+    dispatch(addFavorite(featuredProduct))
+  }
+
   return (
     <div style={pageStyle}>
       <h1>Welcome to MyApp! 👋</h1>
-      <p style={subtitleStyle}>Your Amazing React Single Page Application</p>
+      <p style={subtitleStyle}>Your Amazing React Single Page Application (Exp 5)</p>
 
       {/* Theme Info Card */}
       <div style={infoCardStyle}>
@@ -36,7 +50,7 @@ function Home() {
           Member since: <strong>{state.userProfile.joinDate}</strong>
         </p>
         <p style={descriptionStyle}>
-          Go to <Link to="/analytics" style={linkColorStyle}>Analytics</Link> to manage your cart and favorites!
+          Go to <Link to="/cart" style={linkColorStyle}>Cart</Link> to shop, or <Link to="/analytics" style={linkColorStyle}>Analytics</Link> to see your stats!
         </p>
       </div>
 
@@ -50,13 +64,13 @@ function Home() {
           <p style={priceStyle}>${featuredProduct.price}</p>
           <div style={actionButtonsStyle}>
             <button
-              onClick={() => addToCart(featuredProduct)}
+              onClick={handleAddToCart}
               style={buttonStyle}
             >
               🛒 Add to Cart
             </button>
             <button
-              onClick={() => addToFavorites(featuredProduct)}
+              onClick={handleAddToFavorites}
               style={favoriteButtonStyle}
             >
               ❤️ Add to Favorites
@@ -67,23 +81,23 @@ function Home() {
 
       {/* Features Overview */}
       <div style={featuresStyle}>
-        <h2>✨ Experiment 4 Features</h2>
+        <h2>✨ Experiment 5 Features</h2>
         <div style={featureGridStyle}>
           <div style={featureBoxStyle}>
-            <h3>📦 useContext</h3>
-            <p>Global state management for theme, user profile, cart, and favorites</p>
+            <h3>🔴 Redux Toolkit</h3>
+            <p>Centralized state for cart and favorites with multiple actions</p>
           </div>
           <div style={featureBoxStyle}>
-            <h3>⚙️ useReducer</h3>
-            <p>Complex state logic for cart management with 3+ actions</p>
+            <h3>📦 useContext</h3>
+            <p>Global state for theme, user profile, and notifications</p>
           </div>
           <div style={featureBoxStyle}>
             <h3>⚡ useMemo</h3>
-            <p>Performance optimization for analytics calculations</p>
+            <p>Performance optimization with 7+ memoized computations</p>
           </div>
           <div style={featureBoxStyle}>
-            <h3>📊 Analytics Page</h3>
-            <p>Demonstrates all three hooks working together</p>
+            <h3>🛒 Cart Page</h3>
+            <p>New Experiment 5 page with Redux and useMemo</p>
           </div>
         </div>
       </div>
@@ -93,11 +107,11 @@ function Home() {
         <h2>📈 Your Stats</h2>
         <div style={statsGridStyle}>
           <div style={statStyle}>
-            <div style={statNumberStyle}>{state.cart.length}</div>
+            <div style={statNumberStyle}>{cart.length}</div>
             <div>Cart Items</div>
           </div>
           <div style={statStyle}>
-            <div style={statNumberStyle}>{state.favorites.length}</div>
+            <div style={statNumberStyle}>{favorites.length}</div>
             <div>Favorites</div>
           </div>
           <div style={statStyle}>
